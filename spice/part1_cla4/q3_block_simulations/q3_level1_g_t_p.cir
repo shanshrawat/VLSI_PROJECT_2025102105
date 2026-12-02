@@ -1,0 +1,34 @@
+.include ../../models/TSMC_180nm.txt
+.global vdd gnd
+.option method=gear reltol=1e-3 abstol=1e-12 vntol=1e-5 gmin=1e-12
+.temp 27
+Vdd vdd 0 1.8
+Va an 0 PWL(0 0 1e-09 0 1.05e-09 0 2e-09 0 2.05e-09 1.8 3e-09 1.8 3.05e-09 1.8 4e-09 1.8 4.05e-09 0)
+Vb bn 0 PWL(0 0 1e-09 0 1.05e-09 1.8 2e-09 1.8 2.05e-09 0 3e-09 0 3.05e-09 1.8 4e-09 1.8 4.05e-09 0)
+Mxg_n1 g an 0 0 CMOSN W=0.45u L=0.18u AS=2.025e-13 AD=2.025e-13 PS=1.8e-06 PD=1.8e-06
+Mxg_n2 g bn 0 0 CMOSN W=0.45u L=0.18u AS=2.025e-13 AD=2.025e-13 PS=1.8e-06 PD=1.8e-06
+Mxg_p3 g 0 vdd vdd CMOSP W=0.36u L=0.18u AS=1.62e-13 AD=1.62e-13 PS=1.62e-06 PD=1.62e-06
+Mxt_n1 xt_n1 an 0 0 CMOSN W=0.72u L=0.18u AS=3.24e-13 AD=3.24e-13 PS=2.34e-06 PD=2.34e-06
+Mxt_n2 t bn xt_n1 0 CMOSN W=0.72u L=0.18u AS=3.24e-13 AD=3.24e-13 PS=2.34e-06 PD=2.34e-06
+Mxt_p3 t 0 vdd vdd CMOSP W=0.36u L=0.18u AS=1.62e-13 AD=1.62e-13 PS=1.62e-06 PD=1.62e-06
+Mxgn_n1 gn g 0 0 CMOSN W=0.27u L=0.18u AS=1.215e-13 AD=1.215e-13 PS=1.44e-06 PD=1.44e-06
+Mxgn_p2 gn g vdd vdd CMOSP W=0.63u L=0.18u AS=2.835e-13 AD=2.835e-13 PS=2.16e-06 PD=2.16e-06
+Mxtn_n1 tn t 0 0 CMOSN W=0.27u L=0.18u AS=1.215e-13 AD=1.215e-13 PS=1.44e-06 PD=1.44e-06
+Mxtn_p2 tn t vdd vdd CMOSP W=0.63u L=0.18u AS=2.835e-13 AD=2.835e-13 PS=2.16e-06 PD=2.16e-06
+Mxp_n1 p g 0 0 CMOSN W=0.45u L=0.18u AS=2.025e-13 AD=2.025e-13 PS=1.8e-06 PD=1.8e-06
+Mxp_n2 p tn 0 0 CMOSN W=0.45u L=0.18u AS=2.025e-13 AD=2.025e-13 PS=1.8e-06 PD=1.8e-06
+Mxp_p3 p 0 vdd vdd CMOSP W=0.36u L=0.18u AS=1.62e-13 AD=1.62e-13 PS=1.62e-06 PD=1.62e-06
+Mxpn_n1 xpn_n1 gn 0 0 CMOSN W=0.72u L=0.18u AS=3.24e-13 AD=3.24e-13 PS=2.34e-06 PD=2.34e-06
+Mxpn_n2 pn t xpn_n1 0 CMOSN W=0.72u L=0.18u AS=3.24e-13 AD=3.24e-13 PS=2.34e-06 PD=2.34e-06
+Mxpn_p3 pn 0 vdd vdd CMOSP W=0.36u L=0.18u AS=1.62e-13 AD=1.62e-13 PS=1.62e-06 PD=1.62e-06
+.tran 5e-12 5e-09
+.control
+run
+set curplottitle="shreyansh-2025102105-parti-q3-level1-g-t-p"
+set hcopydevtype=postscript
+set hcopypscolor=0
+set hcopypstxcolor=1
+hardcopy p3_q3_level1.ps v(an)+10 v(bn)+8 v(g)+6 v(t)+4 v(p)+2 v(pn)
+quit
+.endc
+.end

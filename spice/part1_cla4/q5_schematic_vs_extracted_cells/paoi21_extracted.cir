@@ -1,0 +1,38 @@
+.include ../../models/TSMC_180nm.txt
+.global vdd gnd
+.option method=gear reltol=1e-3 abstol=1e-12 vntol=1e-5 gmin=1e-12
+.temp 27
+Vdd vdd 0 1.8
+Vin in 0 PULSE(0 1.8 0.2n 30p 30p 0.47n 1n)
+VB f_B 0 1.8
+VC f_C 0 0
+M1000_x y f_C 0 0 CMOSN W=0.720u L=0.180u AD=0.2592p AS=0.5184p PD=1.440u PS=2.880u
+M1001_x x_a_26_18# in y 0 CMOSN W=0.720u L=0.180u AD=0.2592p AS=0.2592p PD=1.440u PS=1.440u
+M1002_x 0 f_B x_a_26_18# 0 CMOSN W=0.720u L=0.180u AD=0.5184p AS=0.2592p PD=2.880u PS=1.440u
+M1003_x vdd 0 y vdd CMOSP W=0.360u L=0.180u AD=0.1620p AS=0.1620p PD=1.620u PS=1.620u
+C0_x 0 vdd 0.0211f
+C1_x 0 in 0.0213f
+C3_x f_B in 0.0213f
+C4_x f_C y 0.0014f
+C6_x 0 f_B 0.0518f
+C7_x in f_C 0.0213f
+C9_x 0 f_C 0.0510f
+C10_x y vdd 0.0621f
+C11_x in y 0.0014f
+C13_x 0 y 0.0024f
+C14_x f_B x_0 0.0957f
+C15_x in x_0 0.0918f
+C16_x f_C x_0 0.0957f
+C17_x y x_0 0.1314f
+C18_x 0 x_0 0.4218f
+C19_x vdd x_0 0.7121f
+Mxl_n1 yl y 0 0 CMOSN W=0.27u L=0.18u AS=1.215e-13 AD=1.215e-13 PS=1.44e-06 PD=1.44e-06
+Mxl_p2 yl y vdd vdd CMOSP W=0.63u L=0.18u AS=2.835e-13 AD=2.835e-13 PS=2.16e-06 PD=2.16e-06
+.tran 1p 2n
+.control
+run
+meas tran tphl trig v(in) val=0.9 rise=1 targ v(y) val=0.9 fall=1
+meas tran tplh trig v(in) val=0.9 fall=1 targ v(y) val=0.9 rise=1
+quit
+.endc
+.end

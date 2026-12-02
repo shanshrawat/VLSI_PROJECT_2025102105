@@ -1,0 +1,33 @@
+.include ../../models/TSMC_180nm.txt
+.global vdd gnd
+.option method=gear reltol=1e-3 abstol=1e-12 vntol=1e-5 gmin=1e-12
+.temp 27
+Vdd vdd 0 1.8
+Vin in 0 PULSE(0 1.8 0.2n 30p 30p 0.47n 1n)
+VI2 f_I2 0 0
+M1000_x vdd 0 y vdd CMOSP W=0.360u L=0.180u AD=0.1620p AS=0.1620p PD=1.620u PS=1.620u
+M1001_x y f_I2 0 0 CMOSN W=0.450u L=0.180u AD=0.2025p AS=0.1215p PD=1.800u PS=0.990u
+M1002_x 0 in y 0 CMOSN W=0.450u L=0.180u AD=0.1215p AS=0.2025p PD=0.990u PS=1.800u
+C0_x 0 y 0.1959f
+C1_x vdd y 0.0973f
+C2_x 0 f_I2 0.0468f
+C3_x 0 vdd 0.0210f
+C4_x y in 0.0131f
+C5_x f_I2 in 0.0264f
+C6_x 0 in 0.0468f
+C7_x f_I2 y 0.0131f
+C8_x f_I2 x_0 0.1043f
+C9_x in x_0 0.1043f
+C10_x y x_0 0.1219f
+C11_x 0 x_0 0.2449f
+C12_x vdd x_0 0.5990f
+Mxl_n1 yl y 0 0 CMOSN W=0.27u L=0.18u AS=1.215e-13 AD=1.215e-13 PS=1.44e-06 PD=1.44e-06
+Mxl_p2 yl y vdd vdd CMOSP W=0.63u L=0.18u AS=2.835e-13 AD=2.835e-13 PS=2.16e-06 PD=2.16e-06
+.tran 1p 2n
+.control
+run
+meas tran tphl trig v(in) val=0.9 rise=1 targ v(y) val=0.9 fall=1
+meas tran tplh trig v(in) val=0.9 fall=1 targ v(y) val=0.9 rise=1
+quit
+.endc
+.end

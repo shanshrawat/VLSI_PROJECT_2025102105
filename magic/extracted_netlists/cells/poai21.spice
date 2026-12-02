@@ -1,0 +1,35 @@
+* NGSPICE file created from poai21.ext - technology: scmos
+
+.option scale=90n
+
+.subckt poai21 C A B Y VDD GND
+M1000 VDD GND Y VDD pfet w=4 l=2
++  ad=20p pd=18u as=20p ps=18u
+M1001 a_14_18# C Y Gnd nfet w=8 l=2
++  ad=32p pd=16u as=48p ps=28u
+M1002 GND A a_14_18# Gnd nfet w=8 l=2
++  ad=48p pd=20u as=32p ps=16u
+M1003 a_14_18# B GND Gnd nfet w=8 l=2
++  ad=48p pd=28u as=48p ps=20u
+C0 GND Y 0.00214f
+C1 VDD a_14_18# 0
+C2 GND C 0.02126f
+C3 VDD Y 0.06207f
+C4 a_14_18# A 0.00141f
+C5 B a_14_18# 0.00141f
+C6 GND VDD 0.02109f
+C7 C A 0.0213f
+C8 GND A 0.05176f
+C9 B GND 0.05176f
+C10 Y a_14_18# 0.07045f
+C11 C a_14_18# 0.0014f
+C12 Y C 0.0014f
+C13 GND a_14_18# 0.03832f
+C14 B 0 0.1035f
+C15 A 0 0.09568f
+C16 C 0 0.09964f
+C17 Y 0 0.11124f
+C18 GND 0 0.33451f
+C19 VDD 0 0.68479f
+C20 a_14_18# 0 0.34681f ; **FLOATING
+.ends

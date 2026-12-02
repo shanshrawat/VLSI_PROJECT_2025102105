@@ -1,0 +1,134 @@
+magic
+tech scmos
+timestamp 1731196800
+<< nwell >>
+rect 30 41 54 63
+<< ndiffusion >>
+rect 6 18 14 20
+rect 16 18 24 20
+rect 26 18 34 26
+rect 36 18 44 20
+rect 10 20 14 26
+rect 16 20 18 26
+rect 22 20 24 26
+rect 36 20 40 26
+rect 6 24 10 26
+rect 18 24 22 26
+rect 40 24 44 26
+<< pdiffusion >>
+rect 40 47 41 51
+rect 43 47 44 51
+<< ntransistor >>
+rect 14 18 16 26
+rect 24 18 26 26
+rect 34 18 36 26
+<< ptransistor >>
+rect 41 47 43 51
+<< ndcontact >>
+rect 6 20 10 24
+rect 18 20 22 24
+rect 40 20 44 24
+<< pdcontact >>
+rect 36 47 40 51
+rect 44 47 48 51
+<< polysilicon >>
+rect 14 14 16 18
+rect 24 14 26 18
+rect 34 14 36 18
+rect 14 26 16 29
+rect 24 26 26 29
+rect 34 26 36 29
+rect 41 37 43 47
+rect 41 51 43 54
+<< polycontact >>
+rect 13 10 17 14
+rect 23 10 27 14
+rect 33 10 37 14
+rect 40 33 44 37
+<< nsubstratencontact >>
+rect 42 55 46 59
+<< psubstratepcontact >>
+rect 2 1 6 5
+rect 12 1 16 5
+rect 22 1 26 5
+rect 32 1 36 5
+rect 42 1 46 5
+<< metal1 >>
+rect 0 0 54 1
+rect 0 1 2 6
+rect 6 1 12 6
+rect 16 1 22 6
+rect 26 1 32 6
+rect 36 1 42 6
+rect 46 1 54 6
+rect 2 5 6 6
+rect 12 5 16 6
+rect 22 5 26 6
+rect 32 5 36 6
+rect 42 5 46 6
+rect 6 6 10 20
+rect 40 6 44 20
+rect 18 18 22 20
+rect 6 24 10 26
+rect 18 24 22 44
+rect 40 24 44 33
+rect 22 41 40 44
+rect 36 44 40 47
+rect 44 51 48 55
+rect 0 54 44 55
+rect 48 54 54 60
+rect 0 55 42 60
+rect 46 55 48 60
+rect 42 59 46 60
+<< polycontact >>
+rect 13 9 18 14
+<< m2contact >>
+rect 13 9 18 14
+<< metal2 >>
+rect 14 14 17 15
+<< metal2 >>
+rect 13 15 18 20
+<< m3contact >>
+rect 13 15 18 20
+<< polycontact >>
+rect 22 10 27 15
+<< m2contact >>
+rect 22 10 27 15
+<< metal2 >>
+rect 27 11 28 14
+<< metal2 >>
+rect 28 10 33 15
+<< m3contact >>
+rect 28 10 33 15
+<< metal1 >>
+rect 33 14 36 19
+<< m2contact >>
+rect 32 19 37 24
+<< m3contact >>
+rect 32 19 37 24
+<< m2contact >>
+rect 36 40 41 45
+<< m3contact >>
+rect 36 40 41 45
+<< metal2 >>
+rect 13 14 14 15
+<< metal2 >>
+rect 17 14 18 15
+<< metal2 >>
+rect 27 10 28 11
+<< metal2 >>
+rect 27 14 28 15
+<< labels >>
+rlabel polycontact 15 12 15 12 0 C
+port 1 nsew
+rlabel polycontact 25 12 25 12 0 A
+port 2 nsew
+rlabel polycontact 35 12 35 12 0 B
+port 3 nsew
+rlabel metal1 38 42 38 42 0 Y
+port 4 nsew
+rlabel metal1 1 3 1 3 0 GND
+port 6 nsew
+rlabel metal1 1 57 1 57 0 VDD
+port 5 nsew
+<< end >>

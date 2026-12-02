@@ -1,0 +1,40 @@
+* NGSPICE file created from tg_mux.ext - technology: scmos
+
+.option scale=90n
+
+.subckt tg_mux C CB P PB Y VDD GND
+M1000 Y P C Gnd nfet w=3 l=2
++  ad=11p pd=10u as=19p ps=18u
+M1001 Y PB C VDD pfet w=5 l=2
++  ad=15p pd=11u as=25p ps=20u
+M1002 CB PB Y Gnd nfet w=3 l=2
++  ad=19p pd=18u as=11p ps=10u
+M1003 CB P Y VDD pfet w=5 l=2
++  ad=25p pd=20u as=15p ps=11u
+C0 Y GND 0.02753f
+C1 Y CB 0.17535f
+C2 C Y 0.17535f
+C3 PB P 0.08633f
+C4 PB Y 0.01811f
+C5 Y P 0.01165f
+C6 VDD CB 0.03036f
+C7 C VDD 0.03553f
+C8 GND CB 0.02751f
+C9 C GND 0.02751f
+C10 PB VDD 0.02036f
+C11 VDD P 0.06769f
+C12 PB GND 0.00105f
+C13 VDD Y 0.0354f
+C14 PB CB 0.0423f
+C15 C PB 0.00396f
+C16 GND P 0.00105f
+C17 P CB 0.05401f
+C18 C P 0.04925f
+C19 GND 0 0.1291f
+C20 CB 0 0.04407f
+C21 Y 0 0.01933f
+C22 C 0 0.04798f
+C23 P 0 0.80103f
+C24 PB 0 0.26648f
+C25 VDD 0 0.82162f
+.ends

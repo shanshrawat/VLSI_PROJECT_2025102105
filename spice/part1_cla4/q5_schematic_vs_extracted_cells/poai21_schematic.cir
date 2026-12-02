@@ -1,0 +1,22 @@
+.include ../../models/TSMC_180nm.txt
+.global vdd gnd
+.option method=gear reltol=1e-3 abstol=1e-12 vntol=1e-5 gmin=1e-12
+.temp 27
+Vdd vdd 0 1.8
+Vin in 0 PULSE(0 1.8 0.2n 30p 30p 0.47n 1n)
+VB f_B 0 0
+VC f_C 0 1.8
+Mxd_n1 xd_n in 0 0 CMOSN W=0.72u L=0.18u AS=3.24e-13 AD=3.24e-13 PS=2.34e-06 PD=2.34e-06
+Mxd_n2 xd_n f_B 0 0 CMOSN W=0.72u L=0.18u AS=3.24e-13 AD=3.24e-13 PS=2.34e-06 PD=2.34e-06
+Mxd_n3 y f_C xd_n 0 CMOSN W=0.72u L=0.18u AS=3.24e-13 AD=3.24e-13 PS=2.34e-06 PD=2.34e-06
+Mxd_p4 y 0 vdd vdd CMOSP W=0.36u L=0.18u AS=1.62e-13 AD=1.62e-13 PS=1.62e-06 PD=1.62e-06
+Mxl_n1 yl y 0 0 CMOSN W=0.27u L=0.18u AS=1.215e-13 AD=1.215e-13 PS=1.44e-06 PD=1.44e-06
+Mxl_p2 yl y vdd vdd CMOSP W=0.63u L=0.18u AS=2.835e-13 AD=2.835e-13 PS=2.16e-06 PD=2.16e-06
+.tran 1p 2n
+.control
+run
+meas tran tphl trig v(in) val=0.9 rise=1 targ v(y) val=0.9 fall=1
+meas tran tplh trig v(in) val=0.9 fall=1 targ v(y) val=0.9 rise=1
+quit
+.endc
+.end

@@ -1,0 +1,20 @@
+* NGSPICE file created from inv_pad.ext - technology: scmos
+
+.option scale=90n
+
+.subckt inv_pad A Y VDD GND
+M1000 Y A VDD VDD pfet w=7 l=2
++  ad=35p pd=24u as=35p ps=24u
+M1001 Y A GND Gnd nfet w=4 l=2
++  ad=20p pd=18u as=20p ps=18u
+C0 Y VDD 0.07182f
+C1 VDD A 0.03429f
+C2 Y GND 0.04131f
+C3 GND A 0.00355f
+C4 Y A 0.0046f
+C5 GND VDD 0
+C6 GND 0 0.11234f
+C7 Y 0 0.0421f
+C8 A 0 0.18841f
+C9 VDD 0 0.69728f
+.ends

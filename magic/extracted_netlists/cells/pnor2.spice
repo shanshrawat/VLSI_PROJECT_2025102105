@@ -1,0 +1,25 @@
+* NGSPICE file created from pnor2.ext - technology: scmos
+
+.option scale=90n
+
+.subckt pnor2 I1 I2 Y VDD GND
+M1000 VDD GND Y VDD pfet w=4 l=2
++  ad=20p pd=18u as=20p ps=18u
+M1001 Y I2 GND Gnd nfet w=5 l=2
++  ad=25p pd=20u as=15p ps=11u
+M1002 GND I1 Y Gnd nfet w=5 l=2
++  ad=15p pd=11u as=25p ps=20u
+C0 GND Y 0.19594f
+C1 VDD Y 0.09728f
+C2 GND I2 0.04681f
+C3 GND VDD 0.02103f
+C4 Y I1 0.01307f
+C5 I2 I1 0.02644f
+C6 GND I1 0.04681f
+C7 I2 Y 0.01307f
+C8 I2 0 0.10431f
+C9 I1 0 0.10431f
+C10 Y 0 0.12188f
+C11 GND 0 0.24492f
+C12 VDD 0 0.59899f
+.ends

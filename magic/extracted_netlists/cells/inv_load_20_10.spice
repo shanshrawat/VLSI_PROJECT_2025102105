@@ -1,0 +1,20 @@
+* NGSPICE file created from inv_load_20_10.ext - technology: scmos
+
+.option scale=90n
+
+.subckt inv_load_20_10 A Y VDD GND
+M1000 Y A GND Gnd nfet w=10 l=2
++  ad=50p pd=30u as=50p ps=30u
+M1001 Y A VDD VDD pfet w=20 l=2
++  ad=100p pd=50u as=100p ps=50u
+C0 GND Y 0.0723f
+C1 VDD GND 0
+C2 A GND 0.00403f
+C3 VDD Y 0.13942f
+C4 A Y 0.00614f
+C5 A VDD 0.03543f
+C6 GND 0 0.11835f
+C7 Y 0 0.06082f
+C8 A 0 0.204f
+C9 VDD 0 1.03616f
+.ends

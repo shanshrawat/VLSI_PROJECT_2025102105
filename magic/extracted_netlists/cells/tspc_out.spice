@@ -1,0 +1,55 @@
+* NGSPICE file created from tspc_out.ext - technology: scmos
+
+.option scale=90n
+
+.subckt tspc_out D CLK Q VDD GND
+M1000 a_16_33# D X VDD pfet w=3 l=2
++  ad=9p pd=9u as=19p ps=18u
+M1001 VDD CLK a_16_33# VDD pfet w=3 l=2
++  ad=14p pd=12u as=9p ps=9u
+M1002 Q Y a_50_10# Gnd nfet w=3 l=2
++  ad=19p pd=18u as=6p ps=7u
+M1003 Y CLK VDD VDD pfet w=3 l=2
++  ad=19p pd=18u as=14p ps=12u
+M1004 GND D X Gnd nfet w=3 l=2
++  ad=11p pd=10u as=19p ps=18u
+M1005 Q Y VDD VDD pfet w=3 l=2
++  ad=19p pd=18u as=19p ps=18u
+M1006 a_24_10# CLK GND Gnd nfet w=3 l=2
++  ad=12p pd=11u as=11p ps=10u
+M1007 a_50_10# CLK GND Gnd nfet w=3 l=2
++  ad=6p pd=7u as=19p ps=18u
+M1008 Y X a_24_10# Gnd nfet w=3 l=2
++  ad=19p pd=18u as=12p ps=11u
+C0 Y Q 0.03331f
+C1 Q CLK 0.01537f
+C2 Q VDD 0.0562f
+C3 Q GND 0.02751f
+C4 Q a_50_10# 0
+C5 Y CLK 0.12207f
+C6 Y VDD 0.1058f
+C7 VDD CLK 0.09418f
+C8 Y GND 0.04942f
+C9 GND CLK 0.0184f
+C10 VDD a_16_33# 0
+C11 Y X 0.02967f
+C12 X CLK 0.05403f
+C13 VDD X 0.0331f
+C14 X GND 0.07674f
+C15 X a_16_33# 0
+C16 Y a_24_10# 0
+C17 a_24_10# GND 0
+C18 X a_24_10# 0
+C19 D CLK 0.0491f
+C20 VDD D 0.03903f
+C21 D GND 0.00202f
+C22 GND a_50_10# 0
+C23 X D 0.04019f
+C24 GND 0 0.25206f
+C25 Q 0 0.06039f
+C26 CLK 0 0.49184f
+C27 D 0 0.18774f
+C28 VDD 0 1.56265f
+C29 Y 0 0.21719f ; **FLOATING
+C30 X 0 0.18607f ; **FLOATING
+.ends

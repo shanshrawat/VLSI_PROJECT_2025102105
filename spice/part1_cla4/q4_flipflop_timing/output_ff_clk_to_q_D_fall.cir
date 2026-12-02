@@ -1,0 +1,28 @@
+.include ../../models/TSMC_180nm.txt
+.global vdd gnd
+.option method=gear reltol=1e-3 abstol=1e-12 vntol=1e-5 gmin=1e-12
+.temp 27
+Vdd vdd 0 1.8
+Vclk clk 0 PULSE(0 1.8 0 50p 50p 0.95n 2n)
+Vd din 0 PWL(0 1.8 1.5e-09 1.8 1.55e-09 0)
+Mn1 d din 0 0 CMOSN W=0.27u L=0.18u AS=1.215e-13 AD=1.215e-13 PS=1.44e-06 PD=1.44e-06
+Mp2 vdd din d vdd CMOSP W=0.63u L=0.18u AS=2.835e-13 AD=2.835e-13 PS=2.16e-06 PD=2.16e-06
+Mp8 ff_3 clk vdd vdd CMOSP W=0.27u L=0.18u AS=1.215e-13 AD=1.215e-13 PS=1.44e-06 PD=1.44e-06
+Mp9 ff_4 d ff_3 vdd CMOSP W=0.27u L=0.18u AS=1.215e-13 AD=1.215e-13 PS=1.44e-06 PD=1.44e-06
+Mn10 ff_4 d 0 0 CMOSN W=0.27u L=0.18u AS=1.215e-13 AD=1.215e-13 PS=1.44e-06 PD=1.44e-06
+Mp11 ff_5 clk vdd vdd CMOSP W=0.27u L=0.18u AS=1.215e-13 AD=1.215e-13 PS=1.44e-06 PD=1.44e-06
+Mn12 ff_5 ff_4 ff_6 0 CMOSN W=0.27u L=0.18u AS=1.215e-13 AD=1.215e-13 PS=1.44e-06 PD=1.44e-06
+Mn13 ff_6 clk 0 0 CMOSN W=0.27u L=0.18u AS=1.215e-13 AD=1.215e-13 PS=1.44e-06 PD=1.44e-06
+Mp14 q ff_5 vdd vdd CMOSP W=0.27u L=0.18u AS=1.215e-13 AD=1.215e-13 PS=1.44e-06 PD=1.44e-06
+Mn15 q ff_5 ff_7 0 CMOSN W=0.27u L=0.18u AS=1.215e-13 AD=1.215e-13 PS=1.44e-06 PD=1.44e-06
+Mn16 ff_7 clk 0 0 CMOSN W=0.27u L=0.18u AS=1.215e-13 AD=1.215e-13 PS=1.44e-06 PD=1.44e-06
+Mn17 0 q 0 0 CMOSN W=0.9u L=0.18u AS=4.05e-13 AD=4.05e-13 PS=2.7e-06 PD=2.7e-06
+Mp18 vdd q vdd vdd CMOSP W=1.8u L=0.18u AS=8.1e-13 AD=8.1e-13 PS=4.5e-06 PD=4.5e-06
+.tran 0.5p 2.8e-09
+.control
+run
+meas tran vq find v(q) at=2.7e-09
+meas tran tcq trig v(clk) val=0.9 rise=2 targ v(q) val=0.9 cross=last
+quit
+.endc
+.end

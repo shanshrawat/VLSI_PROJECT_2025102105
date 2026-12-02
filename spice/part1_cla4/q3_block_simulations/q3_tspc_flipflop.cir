@@ -1,0 +1,33 @@
+.include ../../models/TSMC_180nm.txt
+.global vdd gnd
+.option method=gear reltol=1e-3 abstol=1e-12 vntol=1e-5 gmin=1e-12
+.temp 27
+Vdd vdd 0 1.8
+Vclk clk 0 PULSE(0 1.8 0.5n 50p 50p 0.45n 1n)
+Vd d 0 PWL(0 0 1e-09 0 1.05e-09 1.8 2e-09 1.8 2.05e-09 1.8 3e-09 1.8 3.05e-09 0 4e-09 0 4.05e-09 1.8 5e-09 1.8 5.05e-09 0 6e-09 0 6.05e-09 0 7e-09 0 7.05e-09 1.8)
+Mxff_p6 xff_ff_1 clk vdd vdd CMOSP W=1.17u L=0.18u AS=5.265e-13 AD=5.265e-13 PS=3.24e-06 PD=3.24e-06
+Mxff_p7 xff_ff_2 d xff_ff_1 vdd CMOSP W=1.17u L=0.18u AS=5.265e-13 AD=5.265e-13 PS=3.24e-06 PD=3.24e-06
+Mxff_n8 xff_ff_2 d 0 0 CMOSN W=0.63u L=0.18u AS=2.835e-13 AD=2.835e-13 PS=2.16e-06 PD=2.16e-06
+Mxff_p9 xff_ff_3 clk vdd vdd CMOSP W=1.17u L=0.18u AS=5.265e-13 AD=5.265e-13 PS=3.24e-06 PD=3.24e-06
+Mxff_n10 xff_ff_3 xff_ff_2 xff_ff_4 0 CMOSN W=0.9u L=0.18u AS=4.05e-13 AD=4.05e-13 PS=2.7e-06 PD=2.7e-06
+Mxff_n11 xff_ff_4 clk 0 0 CMOSN W=0.9u L=0.18u AS=4.05e-13 AD=4.05e-13 PS=2.7e-06 PD=2.7e-06
+Mxff_p12 q xff_ff_3 vdd vdd CMOSP W=1.71u L=0.18u AS=7.695e-13 AD=7.695e-13 PS=4.32e-06 PD=4.32e-06
+Mxff_n13 q xff_ff_3 xff_ff_5 0 CMOSN W=1.26u L=0.18u AS=5.67e-13 AD=5.67e-13 PS=3.42e-06 PD=3.42e-06
+Mxff_n14 xff_ff_5 clk 0 0 CMOSN W=1.26u L=0.18u AS=5.67e-13 AD=5.67e-13 PS=3.42e-06 PD=3.42e-06
+Mxl1_n1 y1 q 0 0 CMOSN W=0.45u L=0.18u AS=2.025e-13 AD=2.025e-13 PS=1.8e-06 PD=1.8e-06
+Mxl1_n2 y1 0 0 0 CMOSN W=0.45u L=0.18u AS=2.025e-13 AD=2.025e-13 PS=1.8e-06 PD=1.8e-06
+Mxl1_p3 y1 0 vdd vdd CMOSP W=0.36u L=0.18u AS=1.62e-13 AD=1.62e-13 PS=1.62e-06 PD=1.62e-06
+Mxl2_n1 xl2_n1 q 0 0 CMOSN W=0.72u L=0.18u AS=3.24e-13 AD=3.24e-13 PS=2.34e-06 PD=2.34e-06
+Mxl2_n2 y2 vdd xl2_n1 0 CMOSN W=0.72u L=0.18u AS=3.24e-13 AD=3.24e-13 PS=2.34e-06 PD=2.34e-06
+Mxl2_p3 y2 0 vdd vdd CMOSP W=0.36u L=0.18u AS=1.62e-13 AD=1.62e-13 PS=1.62e-06 PD=1.62e-06
+.tran 5e-12 8e-09
+.control
+run
+set curplottitle="shreyansh-2025102105-parti-q3-tspc-input-flop"
+set hcopydevtype=postscript
+set hcopypscolor=0
+set hcopypstxcolor=1
+hardcopy p3_q3_tspc.ps v(clk)+4 v(d)+2 v(q)
+quit
+.endc
+.end

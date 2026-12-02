@@ -1,0 +1,28 @@
+* NGSPICE file created from pnand2.ext - technology: scmos
+
+.option scale=90n
+
+.subckt pnand2 A B Y VDD GND
+M1000 VDD GND Y VDD pfet w=4 l=2
++  ad=20p pd=18u as=20p ps=18u
+M1001 a_22_18# A GND Gnd nfet w=8 l=2
++  ad=32p pd=16u as=64p ps=32u
+M1002 Y B a_22_18# Gnd nfet w=8 l=2
++  ad=48p pd=28u as=32p ps=16u
+C0 Y a_22_18# 0
+C1 GND a_22_18# 0
+C2 B Y 0.0014f
+C3 B GND 0.02126f
+C4 A a_22_18# 0
+C5 VDD Y 0.09535f
+C6 B A 0.0213f
+C7 Y GND 0.02761f
+C8 VDD GND 0.02103f
+C9 B a_22_18# 0
+C10 A GND 0.05176f
+C11 B 0 0.09964f
+C12 A 0 0.09568f
+C13 Y 0 0.13964f
+C14 GND 0 0.32519f
+C15 VDD 0 0.65748f
+.ends

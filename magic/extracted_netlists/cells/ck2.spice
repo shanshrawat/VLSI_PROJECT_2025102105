@@ -1,0 +1,24 @@
+* NGSPICE file created from ck2.ext - technology: scmos
+
+.option scale=90n
+
+.subckt ck2 A Y VDD GND
+M1000 VDD A Y VDD pfet w=80 l=2
++  ad=0.4n pd=0.17m as=0.24n ps=86u
+M1001 Y A GND Gnd nfet w=40 l=2
++  ad=0.12n pd=46u as=0.2n ps=90u
+M1002 Y A VDD VDD pfet w=80 l=2
++  ad=0.24n pd=86u as=0.4n ps=0.17m
+M1003 GND A Y Gnd nfet w=40 l=2
++  ad=0.2n pd=90u as=0.12n ps=46u
+C0 Y A 0.03605f
+C1 VDD A 0.07258f
+C2 GND Y 0.43395f
+C3 VDD GND 0
+C4 GND A 0.01147f
+C5 VDD Y 0.86243f
+C6 GND 0 0.22756f
+C7 Y 0 0.02734f
+C8 A 0 0.28311f
+C9 VDD 0 3.48603f
+.ends
